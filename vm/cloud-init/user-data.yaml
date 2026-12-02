@@ -1,0 +1,50 @@
+#cloud-config
+# First-boot configuration for the "cloudbreak-god-clusterbreak" CTF VM
+# (Cloudbreak Pipeline series, final capstone). Native OVA, but this
+# box's whole point is a real Kubernetes RBAC privilege-escalation
+# chain -- there's no Docker-backend equivalent at all. This VM runs a
+# real, single-node k3s cluster INSIDE the guest (installed by
+# remote-provision.sh via k3s's own install script, not by cloud-init
+# here -- it needs to run after Docker is up, since the app image is
+# built with `docker build` and imported into k3s's own containerd
+# store with no registry involved). Docker is this box's IMAGE-BUILD
+# tool only; k3s's own containerd is what actually runs the pod. Same
+# "install the real thing, not a simulation" approach as the project's
+# other novel single-VM patterns (k3s-in-VM for cloudbreak-expert-
+# k8sedge) -- here it's a Kubernetes RBAC privilege-escalation
+# primitive that's the deliberately-vulnerable target's real surroundings.
+
+hostname: cb-god-clusterbreak
+manage_etc_hosts: true
+
+users:
+  - name: ctfbuilder
+    gecos: "CTF build/maintenance account (instructor-only, key-based)"
+    groups: [sudo]
+    sudo: ["ALL=(ALL) NOPASSWD:ALL"]
+    shell: /bin/bash
+    lock_passwd: true
+    ssh_authorized_keys:
+      - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICQMw8g1ygzlIjZr5uZEHhHY5qYv1xRa5RqX3Rr9w2nE ctf-instructor-build-key"
+
+chpasswd:
+  expire: false
+
+ssh_pwauth: false
+disable_root: true
+
+package_update: true
+package_upgrade: false
+packages:
+  - docker.io
+  - curl
+  - openssl
+  - sudo
+  # No JDK needed here (unlike cloudbreak-expert-k8sedge) -- this box's
+  # RCE primitive is a pure HTTP POST of crafted YAML, verifiable
+  # entirely from the host via curl; nothing needs to be compiled on
+  # the guest at all.
+
+runcmd:
+  - [bash, -c, "systemctl enable --now docker"]
+  - [bash, -c, "echo 'cloud-init base config applied' > /var/log/ctf-cloudinit.log"]
