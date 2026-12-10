@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+  <!-- {{ flag3 }} -->
+  <h1>About</h1>
+  <div class="card">
+    <p>Built on PyYAML <code>{{ pyyaml_version }}</code>. We don't use the stock
+    loader &mdash; our own preview path is tuned for speed, not whatever
+    the "safe" loader does.</p>
+  </div>
+{% endblock %}

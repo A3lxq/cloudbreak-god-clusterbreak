@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Docs{% endblock %}
+{% block content %}
+  <!-- {{ flag2 }} -->
+  <h1>Cluster Config Preview</h1>
+  <div class="card">
+    <p><code>POST /api/preview</code> with a raw YAML body in the
+    request to see how it would be parsed before it's rolled into a
+    real deployment manifest. Handy for catching typos before a bad
+    manifest reaches the cluster.</p>
+  </div>
+{% endblock %}

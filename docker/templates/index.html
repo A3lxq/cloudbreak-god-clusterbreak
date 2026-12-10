@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Cluster Tools{% endblock %}
+{% block content %}
+  <h1>Internal Cluster Tooling <span class="pill pill-ok">healthy</span></h1>
+  <!-- {{ flag1 }} -->
+  <p class="meta">See the <a href="{{ url_for('docs') }}">config preview docs</a> or the <a href="{{ url_for('about') }}">about page</a>.</p>
+
+  <h2>Namespaces</h2>
+  <table class="ops-table">
+    <tr><th>namespace</th><th>pods</th><th>status</th></tr>
+    <tr><td>nimbus-ingest</td><td>6</td><td><span class="pill pill-ok">running</span></td></tr>
+    <tr><td>nimbus-billing</td><td>3</td><td><span class="pill pill-ok">running</span></td></tr>
+    <tr><td>nimbus-ops-tools</td><td>1</td><td><span class="pill pill-ok">running</span></td></tr>
+    <tr><td>kube-system</td><td>9</td><td><span class="pill pill-ok">running</span></td></tr>
+  </table>
+
+  <h2>Pods &middot; nimbus-ops-tools</h2>
+  <table class="ops-table">
+    <tr><th>pod</th><th>ready</th><th>restarts</th></tr>
+    <tr><td>cluster-config-preview-7d8f9c-x2k4m</td><td>1/1</td><td>0</td></tr>
+  </table>
+{% endblock %}

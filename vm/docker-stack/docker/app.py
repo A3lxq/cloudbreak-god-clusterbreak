@@ -23,7 +23,7 @@ extra published port needed for the k8s API at all.
 import os
 
 import yaml
-from flask import Flask, Response, request
+from flask import Flask, Response, render_template, request
 
 from generate_flags import flag_for
 
@@ -38,37 +38,17 @@ def flag(n):
 
 @app.route("/")
 def index():
-    return f"""<!DOCTYPE html><html><head><title>Nimbus Freight -- Cluster Tools</title></head>
-    <body>
-    <h1>Nimbus Freight -- Internal Cluster Tooling</h1>
-    <!-- {flag(1)} -->
-    <p>See the <a href="/docs">config preview docs</a> or the <a href="/about">about page</a>.</p>
-    </body></html>"""
+    return render_template("index.html", flag1=flag(1))
 
 
 @app.route("/docs")
 def docs():
-    return f"""<!DOCTYPE html><html><head><title>Docs</title></head>
-    <body>
-    <!-- {flag(2)} -->
-    <h1>Cluster Config Preview</h1>
-    <p><code>POST /api/preview</code> with a raw YAML body in the
-    request to see how it would be parsed before it's rolled into a
-    real deployment manifest. Handy for catching typos before a bad
-    manifest reaches the cluster.</p>
-    </body></html>"""
+    return render_template("docs.html", flag2=flag(2))
 
 
 @app.route("/about")
 def about():
-    return f"""<!DOCTYPE html><html><head><title>About</title></head>
-    <body>
-    <h1>About</h1>
-    <!-- {flag(3)} -->
-    <p>Built on PyYAML {yaml.__version__}. We don't use the stock
-    loader -- our own preview path is tuned for speed, not whatever
-    the "safe" loader does.</p>
-    </body></html>"""
+    return render_template("about.html", flag3=flag(3), pyyaml_version=yaml.__version__)
 
 
 @app.route("/api/preview", methods=["POST"])
