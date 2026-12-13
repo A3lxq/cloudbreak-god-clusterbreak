@@ -33,6 +33,11 @@ stolen-token-only `curl` calls against a real cluster, both before
 this box existed and again as a permanent regression check in its own
 automated test suite.
 
+> "I wrote this ticket the week they let me go. I don't know if
+> anyone ever read it. If you're reading this now, you're the
+> first." — Dana Okafor's final note, Ticket 8; see
+> [`STORY.md`](STORY.md) for the full case file.
+
 ## Running it
 
 This box is built and provisioned per-team by
@@ -54,3 +59,7 @@ own RBAC grant to do anything interesting -- see
 cd docker
 docker build -t ctf-boxes/cloudbreak-god-clusterbreak:latest .
 ```
+
+## More
+
+- [`STORY.md`](STORY.md) — the in-universe case file
